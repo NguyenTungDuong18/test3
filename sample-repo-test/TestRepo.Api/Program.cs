@@ -3,6 +3,12 @@ using TestRepo.Api.Extensions;
 using TestRepo.Api.Middlewares;
 using TetPee.Repository;
 using JwtService = TetPee.Service.JwtService;
+using UserService = TetPee.Service.user;
+using CateService = TetPee.Service.category;
+using SellerService = TetPee.Service.seller;
+using ProductService = TetPee.Service.product;
+using IdentityService = TetPee.Service.Identity;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +29,12 @@ builder.Services.AddJwtServices(builder.Configuration);
 builder.Services.AddSwaggerServices();
 
 builder.Services.AddScoped<JwtService.IService, JwtService.Service>();
+builder.Services.AddScoped<UserService.IService, UserService.Service>();
+builder.Services.AddScoped<CateService.IService, CateService.Service>();
+builder.Services.AddScoped<SellerService.IService, SellerService.Service>();
+builder.Services.AddScoped<ProductService.IService, ProductService.Service>();
+builder.Services.AddScoped<IdentityService.IService, IdentityService.Service>();
+
 
 builder.Services.AddTransient<GlobalExceptionHandlerMiddleware>();
 
